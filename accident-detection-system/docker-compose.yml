@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  accident-detection:
+    build: .
+    container_name: accident-detection-system
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./incidents:/app/incidents
+      - ./recordings:/app/recordings
+      - ./.env:/app/.env
+    environment:
+      - DATABASE_URL=sqlite:///data/accidents.db
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    # Uncomment the following lines for GPU support
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    networks:
+      - accident-detection-network
+
+  # Optional: Add a database service for production
+  # postgres:
+  #   image: postgres:13
+  #   container_name: accident-detection-db
+  #   environment:
+  #     POSTGRES_DB: accident_detection
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   networks:
+  #     - accident-detection-network
+
+  # Optional: Add Redis for caching
+  # redis:
+  #   image: redis:6-alpine
+  #   container_name: accident-detection-redis
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - accident-detection-network
+
+networks:
+  accident-detection-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

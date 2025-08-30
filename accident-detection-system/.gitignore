@@ -1,0 +1,34 @@
+.env
+env.example
+__pycache__/
+*.pyc
+*.pkl
+*.log
+*.db
+*.sqlite3
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.bak
+*.tmp
+data/
+models/
+checkpoints/
+runs/
+logs/
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+# Ignore test outputs
+test_outputs/
+# Ignore OS generated files
+Thumbs.db
+# Ignore virtual environments
+venv/
+.env.*
+# Ignore Streamlit cache
+.streamlit/
+# Ignore build artifacts
+build/
+dist/
+*.egg-info/
